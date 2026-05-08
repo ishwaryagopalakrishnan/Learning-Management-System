@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaLearn LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="NexaLearn home">
+        <span class="brand-mark">N</span>
+        <span>
+          <strong>NexaLearn</strong>
+          <small>Learning OS</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a class="active" href="#dashboard" data-nav="dashboard">
+          <span class="icon" aria-hidden="true">⌂</span> Dashboard
+        </a>
+        <a href="#courses" data-nav="courses">
+          <span class="icon" aria-hidden="true">▤</span> Courses
+        </a>
+        <a href="#calendar" data-nav="calendar">
+          <span class="icon" aria-hidden="true">◷</span> Calendar
+        </a>
+        <a href="#messages" data-nav="messages">
+          <span class="icon" aria-hidden="true">✉</span> Messages
+        </a>
+        <a href="#analytics" data-nav="analytics">
+          <span class="icon" aria-hidden="true">◌</span> Analytics
+        </a>
+      </nav>
+      <div class="mentor-card">
+        <div class="mentor-avatar">AI</div>
+        <p>Study coach</p>
+        <strong>14 min focus sprint ready</strong>
+        <button class="ghost-button" id="coachButton" type="button">Start sprint</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Toggle menu">☰</button>
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="courseSearch" type="search" placeholder="Search courses, mentors, skills">
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+          <button class="icon-button notification" type="button" aria-label="Notifications">!</button>
+          <div class="profile">
+            <span>IS</span>
+            <div>
+              <strong>Ishwar</strong>
+              <small>Product learner</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero" id="dashboard">
+        <div class="hero-copy">
+          <p class="eyebrow">Today in your academy</p>
+          <h1>Learn faster with a dashboard that adapts to your next move.</h1>
+          <p class="hero-text">Track live classes, continue lessons, manage assignments, and get a clear view of student progress from one polished LMS workspace.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="continueButton" type="button">Continue learning</button>
+            <button class="secondary-button" id="openPlanner" type="button">View planner</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Learning progress summary">
+          <div class="orbit-card course-preview">
+            <span class="status-dot"></span>
+            <p>Live now</p>
+            <strong>UX Research Studio</strong>
+            <small>24 learners joined</small>
+          </div>
+          <div class="learning-orb">
+            <span>78%</span>
+            <small>Weekly mastery</small>
+          </div>
+          <div class="orbit-card badge-preview">
+            <p>New badge</p>
+            <strong>Data Storyteller</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Key metrics">
+        <article>
+          <span>Active learners</span>
+          <strong data-count="2480">2,480</strong>
+          <small>+18% this month</small>
+        </article>
+        <article>
+          <span>Course completion</span>
+          <strong data-count="84">84%</strong>
+          <small>12 cohorts improving</small>
+        </article>
+        <article>
+          <span>Assignments due</span>
+          <strong data-count="9">9</strong>
+          <small>3 high priority</small>
+        </article>
+        <article>
+          <span>Mentor rating</span>
+          <strong data-count="4.9">4.9</strong>
+          <small>from 640 reviews</small>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel wide" id="courses">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Course library</p>
+              <h2>Pick up where momentum is highest</h2>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Course filters">
+              <button class="active" type="button" data-filter="all">All</button>
+              <button type="button" data-filter="design">Design</button>
+              <button type="button" data-filter="data">Data</button>
+              <button type="button" data-filter="business">Business</button>
+            </div>
+          </div>
+          <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section class="panel focus-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Focus track</p>
+              <h2>Today tasks</h2>
+            </div>
+            <span class="pill" id="taskPill">2 of 5 done</span>
+          </div>
+          <div class="progress-ring" style="--progress: 40">
+            <span id="taskProgress">40%</span>
+          </div>
+          <div class="task-list" id="taskList">
+            <label><input type="checkbox" checked> Watch module recap</label>
+            <label><input type="checkbox" checked> Submit product brief</label>
+            <label><input type="checkbox"> Join design critique</label>
+            <label><input type="checkbox"> Review analytics quiz</label>
+            <label><input type="checkbox"> Message mentor</label>
+          </div>
+        </section>
+
+        <section class="panel" id="calendar">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Schedule</p>
+              <h2>Upcoming live sessions</h2>
+            </div>
+          </div>
+          <div class="timeline">
+            <button class="timeline-item active" type="button">
+              <span>10:00</span>
+              <strong>Growth Analytics Lab</strong>
+              <small>Zoom room opens in 12 min</small>
+            </button>
+            <button class="timeline-item" type="button">
+              <span>13:30</span>
+              <strong>Figma Systems Review</strong>
+              <small>Mentor: Asha Raman</small>
+            </button>
+            <button class="timeline-item" type="button">
+              <span>17:00</span>
+              <strong>Capstone Standup</strong>
+              <small>Team channel</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" id="analytics">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Analytics</p>
+              <h2>Skill growth</h2>
+            </div>
+          </div>
+          <div class="bar-chart" aria-label="Skill growth chart">
+            <button class="bar" style="--height: 72%" data-skill="Design"><span></span><small>Design</small></button>
+            <button class="bar" style="--height: 52%" data-skill="Data"><span></span><small>Data</small></button>
+            <button class="bar" style="--height: 84%" data-skill="Strategy"><span></span><small>Strategy</small></button>
+            <button class="bar" style="--height: 64%" data-skill="Delivery"><span></span><small>Delivery</small></button>
+          </div>
+          <p class="chart-note" id="chartNote">Tap a bar to inspect a skill trend.</p>
+        </section>
+
+        <section class="panel wide" id="messages">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Community</p>
+              <h2>Discussion pulse</h2>
+            </div>
+            <button class="secondary-button small" type="button" id="addPost">Add prompt</button>
+          </div>
+          <div class="discussion-list" id="discussionList">
+            <article>
+              <span>AR</span>
+              <div>
+                <strong>Asha Raman</strong>
+                <p>Share one research insight from your customer interview and link it to a design decision.</p>
+              </div>
+            </article>
+            <article>
+              <span>MK</span>
+              <div>
+                <strong>Meera K.</strong>
+                <p>My cohort improved quiz scores after switching to short scenario-based examples.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="lesson-modal" id="lessonModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-button" id="closeModal" type="button" aria-label="Close lesson">×</button>
+      <div class="lesson-player">
+        <div class="play-button">▶</div>
+        <div class="player-lines">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <p class="eyebrow">Next lesson</p>
+      <h2 id="modalTitle">Designing learner journeys</h2>
+      <p>Lesson unlocked. You can track notes, mark completion, and jump back to the dashboard when ready.</p>
+      <button class="primary-button full" id="completeLesson" type="button">Mark lesson complete</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
